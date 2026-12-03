@@ -263,7 +263,7 @@ export function MyCounter(el) {
 
   // Define idempotent update function.
   function update() {
-    el.querySelector('.value').innerText = value;
+    el.querySelector('.value').textContent = value;
   }
 
   // Initial update.
@@ -551,7 +551,7 @@ just one dependency.
 
 Reference:
 
-- [addItem.test.js](./test/e2e/addItem.test.js)
+- [addTodoItem.test.js](./test/e2e/addTodoItem.test.js)
 - [util.test.js](./test/unit/util.test.js)
 
 #### 4.3.1. Code Coverage
