@@ -88,11 +88,11 @@ export function TodoCustomList(el) {
   });
 
   inputEl.addEventListener('keyup', (e) => {
-    switch (e.keyCode) {
-      case 13: // enter
+    switch (e.key) {
+      case 'Enter':
         save();
         break;
-      case 27: // escape
+      case 'Escape':
         cancelEdit();
         break;
     }
@@ -166,7 +166,7 @@ export function TodoCustomList(el) {
   }
 
   function update() {
-    titleButtonEl.innerText = list.title || '...';
+    titleButtonEl.textContent = list.title || '...';
 
     el.querySelector('.todo-list').dispatchEvent(
       new CustomEvent('todoItems', { detail: list.items }),

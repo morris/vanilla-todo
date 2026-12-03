@@ -103,11 +103,11 @@ export function TodoItem(el) {
   });
 
   inputEl.addEventListener('keyup', (e) => {
-    switch (e.keyCode) {
-      case 13: // Enter
+    switch (e.key) {
+      case 'Enter':
         save();
         break;
-      case 27: // Escape
+      case 'Escape':
         cancelEdit();
         break;
     }
@@ -182,7 +182,7 @@ export function TodoItem(el) {
     el.classList.toggle('-done', item.done);
     checkboxEl.checked = item.done;
     checkboxEl.setAttribute('aria-label', item.label);
-    editEl.innerText = item.label;
+    editEl.textContent = item.label;
 
     el.classList.toggle('-editing', editing);
     el.classList.toggle('_nodrag', editing);

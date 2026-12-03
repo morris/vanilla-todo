@@ -10,8 +10,8 @@ export function TodoDay(el) {
 
   el.innerHTML = /* html */ `
     <div class="header">
-      <h2 class="dayofweek"></h3>
-      <h3 class="date"></h4>
+      <h2 class="dayofweek"></h2>
+      <h3 class="date"></h3>
     </div>
     <div class="todo-list"></div>
   `;
@@ -43,8 +43,9 @@ export function TodoDay(el) {
     el.classList.toggle('-today', date >= today && date < tomorrow);
     el.classList.toggle('-future', date >= tomorrow);
 
-    el.querySelector('.header > .dayofweek').innerText = formatDayOfWeek(date);
-    el.querySelector('.header > .date').innerText = formatDate(date);
+    el.querySelector('.header > .dayofweek').textContent =
+      formatDayOfWeek(date);
+    el.querySelector('.header > .date').textContent = formatDate(date);
     el.querySelector('.todo-list').dispatchEvent(
       new CustomEvent('todoItems', { detail: items }),
     );

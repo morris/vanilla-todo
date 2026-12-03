@@ -19,11 +19,11 @@ export function TodoItemInput(el) {
   el.querySelectorAll('.app-icon').forEach(AppIcon);
 
   inputEl.addEventListener('keyup', (e) => {
-    switch (e.keyCode) {
-      case 13: // Enter
+    switch (e.key) {
+      case 'Enter':
         save();
         break;
-      case 27: // Escape
+      case 'Escape':
         clear();
         break;
     }
